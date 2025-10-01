@@ -1,0 +1,103 @@
+{
+  "app_info": {
+    "name": "WhatsApp Clone",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "primary": "#075E54",
+    "primary_dark": "#054A42",
+    "secondary": "#25D366",
+    "secondary_dark": "#1DA851",
+    "background": "#FFFFFF",
+    "surface": "#F5F5F5",
+    "error": "#FF5252",
+    "warning": "#FF9800",
+    "success": "#4CAF50",
+    "text_primary": "#212121",
+    "text_secondary": "#757575",
+    "text_hint": "#BDBDBD",
+    "divider": "#E0E0E0",
+    "unread_badge": "#25D366",
+    "online_status": "#4CAF50",
+    "typing_indicator": "#25D366"
+  },
+  "icons": {
+    "app_logo": "chat",
+    "search": "search",
+    "more_options": "more_vert",
+    "new_chat": "chat",
+    "camera": "camera_alt",
+    "attach": "attach_file",
+    "send": "send",
+    "back": "arrow_back",
+    "call": "call",
+    "video_call": "videocam",
+    "info": "info",
+    "edit": "edit",
+    "delete": "delete",
+    "block": "block",
+    "star": "star",
+    "star_border": "star_border",
+    "mute": "volume_off",
+    "unmute": "volume_up",
+    "archive": "archive",
+    "unarchive": "unarchive"
+  },
+  "logos": {
+    "splash_logo": {
+      "type": "icon",
+      "icon": "chat",
+      "size": 80,
+      "color": "#075E54",
+      "background_color": "#FFFFFF",
+      "border_radius": 30
+    },
+    "app_bar_logo": {
+      "type": "text",
+      "text": "WhatsApp",
+      "font_size": 22,
+      "font_weight": "w600",
+      "color": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "app_title": {
+      "font_size": 36,
+      "font_weight": "bold",
+      "letter_spacing": 1.2
+    },
+    "app_subtitle": {
+      "font_size": 18,
+      "font_weight": "normal",
+      "letter_spacing": 1.5
+    },
+    "contact_name": {
+      "font_size": 16,
+      "font_weight": "w600"
+    },
+    "last_message": {
+      "font_size": 14,
+      "font_weight": "normal"
+    },
+    "message_time": {
+      "font_size": 12,
+      "font_weight": "normal"
+    },
+    "unread_count": {
+      "font_size": 10,
+      "font_weight": "bold"
+    }
+  },
+  "spacing": {
+    "small": 8,
+    "medium": 16,
+    "large": 24,
+    "extra_large": 32
+  },
+  "border_radius": {
+    "small": 4,
+    "medium": 8,
+    "large": 16,
+    "extra_large": 30
+  }
+}

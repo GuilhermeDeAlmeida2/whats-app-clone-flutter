@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'contacts_list_screen.dart';
+import '../config/app_theme_config.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -25,47 +26,47 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeConfig = AppThemeConfig.instance;
+    final splashLogo = themeConfig.splashLogoConfig;
+    
     return Scaffold(
-      backgroundColor: const Color(0xFF075E54),
+      backgroundColor: themeConfig.primaryColor,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Logo do WhatsApp
+            // Logo do WhatsApp configurável
             Container(
               width: 120,
               height: 120,
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
+                color: themeConfig.hexToColor(splashLogo['background_color'] ?? '#FFFFFF'),
+                borderRadius: BorderRadius.circular(
+                  (splashLogo['border_radius'] ?? 30).toDouble(),
+                ),
               ),
-              child: const Icon(
-                Icons.chat,
-                size: 80,
-                color: Color(0xFF075E54),
+              child: Icon(
+                themeConfig.appLogoIcon,
+                size: (splashLogo['size'] ?? 80).toDouble(),
+                color: themeConfig.hexToColor(splashLogo['color'] ?? '#075E54'),
               ),
             ),
             const SizedBox(height: 30),
-            const Text(
+            Text(
               'WhatsApp',
-              style: TextStyle(
-                fontSize: 36,
-                fontWeight: FontWeight.bold,
+              style: themeConfig.appTitleStyle.copyWith(
                 color: Colors.white,
-                letterSpacing: 1.2,
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
+            Text(
               'Clone',
-              style: TextStyle(
-                fontSize: 18,
+              style: themeConfig.appSubtitleStyle.copyWith(
                 color: Colors.white70,
-                letterSpacing: 1.5,
               ),
             ),
             const SizedBox(height: 100),
-            const CircularProgressIndicator(
+            CircularProgressIndicator(
               valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
             ),
           ],

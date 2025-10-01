@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
+import 'config/app_theme_config.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await AppThemeConfig.instance.loadConfig();
   runApp(const WhatsAppClone());
 }
 
@@ -10,18 +13,18 @@ class WhatsAppClone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'WhatsApp Clone',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: const Color(0xFF075E54),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF075E54),
-          secondary: const Color(0xFF25D366),
-        ),
-        useMaterial3: true,
-      ),
-      home: const SplashScreen(),
+    return FutureBuilder(
+      future: AppThemeConfig.instance.loadConfig(),
+      builder: (context, snapshot) {
+        final themeConfig = AppThemeConfig.instance;
+        
+        return MaterialApp(
+          title: 'WhatsApp Clone',
+          debugShowCheckedModeBanner: false,
+          theme: themeConfig.themeData,
+          home: const SplashScreen(),
+        );
+      },
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/contact.dart';
+import '../config/app_theme_config.dart';
 
 class ContactsListScreen extends StatelessWidget {
   const ContactsListScreen({super.key});
@@ -103,25 +104,28 @@ class ContactsListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final contacts = _getMockContacts();
+    final themeConfig = AppThemeConfig.instance;
+    final appBarLogo = themeConfig.appBarLogoConfig;
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF075E54),
+        backgroundColor: themeConfig.primaryColor,
         foregroundColor: Colors.white,
-        title: const Text(
-          'WhatsApp',
+        title: Text(
+          appBarLogo['text'] ?? 'WhatsApp',
           style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 22,
+            fontWeight: themeConfig.stringToFontWeight(appBarLogo['font_weight'] ?? 'w600'),
+            fontSize: (appBarLogo['font_size'] ?? 22).toDouble(),
+            color: themeConfig.hexToColor(appBarLogo['color'] ?? '#FFFFFF'),
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search),
+            icon: Icon(themeConfig.searchIcon),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(Icons.more_vert),
+            icon: Icon(themeConfig.moreOptionsIcon),
             onPressed: () {},
           ),
         ],
@@ -134,10 +138,10 @@ class ContactsListScreen extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF25D366),
+        backgroundColor: themeConfig.secondaryColor,
         onPressed: () {},
-        child: const Icon(
-          Icons.chat,
+        child: Icon(
+          themeConfig.newChatIcon,
           color: Colors.white,
         ),
       ),
@@ -145,8 +149,13 @@ class ContactsListScreen extends StatelessWidget {
   }
 
   Widget _buildContactTile(Contact contact) {
+    final themeConfig = AppThemeConfig.instance;
+    
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: themeConfig.mediumSpacing,
+        vertical: themeConfig.smallSpacing,
+      ),
       leading: CircleAvatar(
         radius: 28,
         backgroundColor: contact.avatarColor,
@@ -161,20 +170,16 @@ class ContactsListScreen extends StatelessWidget {
       ),
       title: Text(
         contact.name,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        style: themeConfig.contactNameStyle,
       ),
       subtitle: Padding(
-        padding: const EdgeInsets.only(top: 4),
+        padding: EdgeInsets.only(top: 4),
         child: Text(
           contact.lastMessage,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey[600],
+          style: themeConfig.lastMessageStyle.copyWith(
+            color: themeConfig.textSecondaryColor,
           ),
         ),
       ),
@@ -184,30 +189,27 @@ class ContactsListScreen extends StatelessWidget {
         children: [
           Text(
             contact.lastMessageTime,
-            style: TextStyle(
-              fontSize: 12,
+            style: themeConfig.messageTimeStyle.copyWith(
               color: contact.unreadCount > 0
-                  ? const Color(0xFF25D366)
-                  : Colors.grey[600],
+                  ? themeConfig.unreadBadgeColor
+                  : themeConfig.textSecondaryColor,
               fontWeight: contact.unreadCount > 0
                   ? FontWeight.w600
                   : FontWeight.normal,
             ),
           ),
           if (contact.unreadCount > 0) ...[
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: const BoxDecoration(
-                color: Color(0xFF25D366),
+              decoration: BoxDecoration(
+                color: themeConfig.unreadBadgeColor,
                 shape: BoxShape.circle,
               ),
               child: Text(
                 contact.unreadCount.toString(),
-                style: const TextStyle(
+                style: themeConfig.unreadCountStyle.copyWith(
                   color: Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),

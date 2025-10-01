@@ -1,0 +1,103 @@
+{
+  "app_info": {
+    "name": "Telegram Clone",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "primary": "#0088CC",
+    "primary_dark": "#006699",
+    "secondary": "#229ED9",
+    "secondary_dark": "#1A7BA6",
+    "background": "#FFFFFF",
+    "surface": "#F8F9FA",
+    "error": "#FF3B30",
+    "warning": "#FF9500",
+    "success": "#34C759",
+    "text_primary": "#000000",
+    "text_secondary": "#8E8E93",
+    "text_hint": "#C7C7CC",
+    "divider": "#D1D1D6",
+    "unread_badge": "#229ED9",
+    "online_status": "#34C759",
+    "typing_indicator": "#229ED9"
+  },
+  "icons": {
+    "app_logo": "send",
+    "search": "search",
+    "more_options": "more_vert",
+    "new_chat": "add",
+    "camera": "camera_alt",
+    "attach": "attach_file",
+    "send": "send",
+    "back": "arrow_back",
+    "call": "call",
+    "video_call": "videocam",
+    "info": "info",
+    "edit": "edit",
+    "delete": "delete",
+    "block": "block",
+    "star": "star",
+    "star_border": "star_border",
+    "mute": "volume_off",
+    "unmute": "volume_up",
+    "archive": "archive",
+    "unarchive": "unarchive"
+  },
+  "logos": {
+    "splash_logo": {
+      "type": "icon",
+      "icon": "send",
+      "size": 90,
+      "color": "#0088CC",
+      "background_color": "#FFFFFF",
+      "border_radius": 25
+    },
+    "app_bar_logo": {
+      "type": "text",
+      "text": "Telegram",
+      "font_size": 24,
+      "font_weight": "w700",
+      "color": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "app_title": {
+      "font_size": 40,
+      "font_weight": "bold",
+      "letter_spacing": 1.0
+    },
+    "app_subtitle": {
+      "font_size": 20,
+      "font_weight": "w500",
+      "letter_spacing": 1.2
+    },
+    "contact_name": {
+      "font_size": 17,
+      "font_weight": "w600"
+    },
+    "last_message": {
+      "font_size": 15,
+      "font_weight": "normal"
+    },
+    "message_time": {
+      "font_size": 13,
+      "font_weight": "normal"
+    },
+    "unread_count": {
+      "font_size": 11,
+      "font_weight": "bold"
+    }
+  },
+  "spacing": {
+    "small": 6,
+    "medium": 12,
+    "large": 20,
+    "extra_large": 28
+  },
+  "border_radius": {
+    "small": 6,
+    "medium": 12,
+    "large": 20,
+    "extra_large": 25
+  }
+}
